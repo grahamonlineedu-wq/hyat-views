@@ -1,9 +1,10 @@
-node_modules/
+.vercel
+__pycache__/
+*.pyc
 .env
 .env.local
-.vercel
-*.save
-*.log
-hyat_rules.json
-
-
+.env.*.local
+*.db
+*.sqlite
+node_modules/
+.DS_Store
