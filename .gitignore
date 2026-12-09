@@ -1,10 +1,49 @@
+# Vercel
 .vercel
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environments
 .env
 .env.local
 .env.*.local
+venv/
+ENV/
+
+# Databases
 *.db
 *.sqlite
-node_modules/
+*.sqlite3
+
+# OS
 .DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node - just in case
+node_modules/
