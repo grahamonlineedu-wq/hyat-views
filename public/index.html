@@ -2,106 +2,251 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PhishGuard Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hyæt Views Engine</title>
   <style>
+    :root {
+      --bg: #0a0e27;
+      --card: #141933;
+      --border: #2a3154;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #fbbf24;
+      --accent-text: #0a0e27;
+      --btn-active: #fbbf24;
+      --btn-active-text: #0a0e27;
+    }
+    [data-theme="pure-black"] { --bg: #000000; --card: #111111; --border: #2a2a2a; }
+    [data-theme="cyber-violet"] { --bg: #1a0b2e; --card: #2d1b4e; --border: #4c3469; --accent: #a855f7; }
+    [data-theme="emerald-green"] { --bg: #022c22; --card: #064e3b; --border: #065f46; --accent: #10b981; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { 
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #0f172a; color: #e2e8f0; padding: 20px;
+      background: var(--bg); color: var(--text); padding: 16px; min-height: 100vh;
     }
-    .container { max-width: 900px; margin: 0 auto; }
-    h1 { margin-bottom: 20px; color: #38bdf8; }
-    .card { 
-      background: #1e293b; border: 1px solid #334155; 
-      border-radius: 8px; padding: 20px; margin-bottom: 20px; 
+    .container { max-width: 600px; margin: 0 auto; padding: 0 4px; }
+    h1 { text-align: center; font-size: 26px; margin-bottom: 8px; }
+    .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
+    .theme-switcher { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .theme-btn { 
+      padding: 8px 14px; background: var(--card); border: 1px solid var(--border); 
+      border-radius: 8px; color: var(--text); cursor: pointer; font-size: 13px;
     }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
-    .stat-box h3 { font-size: 14px; color: #94a3b8; margin-bottom: 8px; }
-    .stat-box .num { font-size: 32px; font-weight: bold; color: #22d3ee; }
-    input { 
-      width: 100%; padding: 12px; background: #0f172a; 
-      border: 1px solid #475569; border-radius: 6px; color: #e2e8f0; font-size: 16px;
+    .theme-btn.active { background: var(--btn-active); color: var(--btn-active-text); border-color: var(--btn-active); }
+    .mode-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .mode-btn { 
+      padding: 14px; background: var(--card); border: 1px solid var(--border); 
+      border-radius: 8px; color: var(--text); cursor: pointer; font-weight: 600; font-size: 15px;
     }
-    button { 
-      margin-top: 10px; padding: 12px 24px; background: #0ea5e9; 
-      border: none; border-radius: 6px; color: white; font-weight: 600; 
-      cursor: pointer; font-size: 16px;
+    .mode-btn.active { background: var(--btn-active); color: var(--btn-active-text); border-color: var(--btn-active); }
+    input, textarea { 
+      width: 100%; padding: 14px; background: var(--card); 
+      border: 1px solid var(--border); border-radius: 8px; color: var(--text); 
+      font-size: 16px; margin-bottom: 16px; font-family: inherit;
     }
-    button:hover { background: #0284c7; }
-    button:disabled { background: #475569; cursor: not-allowed; }
-    .result { margin-top: 15px; padding: 15px; border-radius: 6px; }
-    .safe { background: #14532d; border: 1px solid #22c55e; }
-    .danger { background: #7f1d1d; border: 1px solid #ef4444; }
-    .cached { font-size: 12px; color: #fbbf24; margin-top: 5px; }
+    textarea { min-height: 100px; resize: vertical; display: none; }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .scan-btn { 
+      width: 100%; padding: 16px; background: var(--accent); border: none; 
+      border-radius: 8px; color: var(--accent-text); font-weight: 700; 
+      cursor: pointer; font-size: 16px; margin-bottom: 20px;
+    }
+    .scan-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .stat-card { 
+      background: var(--card); border: 1px solid var(--border); 
+      border-radius: 8px; padding: 16px; margin-bottom: 12px; 
+    }
+    .stat-card h3 { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
+    .stat-card .value { font-size: 28px; font-weight: 700; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+    .action-btn { 
+      padding: 12px; background: var(--card); border: 1px solid var(--border); 
+      border-radius: 8px; color: var(--text); cursor: pointer; font-size: 14px;
+    }
+    .recent-header { 
+      display: flex; justify-content: space-between; align-items: center; 
+      margin-top: 30px; margin-bottom: 12px;
+    }
+    .recent-header h3 { color: var(--accent); font-size: 14px; }
+    .clear-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 13px; }
+    .log-item { 
+      background: var(--card); border: 1px solid var(--border); 
+      border-radius: 6px; padding: 12px; margin-bottom: 8px; font-size: 13px; word-break: break-all;
+    }
+    .log-item.safe { border-left: 3px solid #22c55e; }
+    .log-item.danger { border-left: 3px solid #ef4444; }
   </style>
 </head>
-<body>
+<body data-theme="navy-blue">
   <div class="container">
-    <h1>🛡️ PhishGuard API Dashboard</h1>
+    <h1>Hyæt Views Engine</h1>
+    <div class="subtitle">Heuristic & Algorithmic Threat Detection</div>
     
-    <div class="card">
-      <h2 style="margin-bottom: 15px;">Live Stats</h2>
-      <div class="stats" id="stats">
-        <div class="stat-box"><h3>Total Scans</h3><div class="num">-</div></div>
-        <div class="stat-box"><h3>Phishing Detected</h3><div class="num">-</div></div>
-        <div class="stat-box"><h3>Last 24 Hours</h3><div class="num">-</div></div>
-      </div>
+    <div class="theme-switcher">
+      <button class="theme-btn active" data-theme="navy-blue">Navy Blue</button>
+      <button class="theme-btn" data-theme="pure-black">Pure Black</button>
+      <button class="theme-btn" data-theme="cyber-violet">Cyber Violet</button>
+      <button class="theme-btn" data-theme="emerald-green">Emerald Green</button>
     </div>
 
-    <div class="card">
-      <h2 style="margin-bottom: 15px;">Scan a URL</h2>
-      <input type="url" id="urlInput" placeholder="https://example.com" />
-      <button onclick="scanUrl()" id="scanBtn">Scan Now</button>
-      <div id="result"></div>
+    <div class="mode-switcher">
+      <button class="mode-btn active" id="singleMode">Single Scan</button>
+      <button class="mode-btn" id="batchMode">Batch Scan Mode</button>
     </div>
+
+    <input type="text" id="urlInput" placeholder="Enter URL or IP address..." />
+    <textarea id="batchInput" placeholder="Enter URLs or IPs, one per line..."></textarea>
+    
+    <button class="scan-btn" id="scanBtn">Run Deep Scan</button>
+
+    <div class="stat-card">
+      <h3>Status</h3>
+      <div class="value" id="status">READY</div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Reputation Score</h3>
+      <div class="value" id="repScore">100 / 100</div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Threat Flags</h3>
+      <div class="value" id="flags">0</div>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn" id="downloadBtn">📥 Download JSON Log</button>
+      <button class="action-btn" id="copyBtn">📋 Copy Text Summary</button>
+    </div>
+
+    <div class="recent-header">
+      <h3>RECENT SCANS</h3>
+      <button class="clear-btn" id="clearBtn">Clear Log</button>
+    </div>
+    <div id="recentScans"></div>
   </div>
 
   <script>
     const API = 'https://hyat-views.vercel.app';
+    let currentMode = 'single';
+    let lastResult = null;
+    let recentLogs = JSON.parse(localStorage.getItem('hyat_logs') || '[]');
 
-    async function loadStats() {
-      try {
-        const res = await fetch(`${API}/api/stats`);
-        const data = await res.json();
-        document.querySelectorAll('.stat-box .num')[0].textContent = data.total_scans || 0;
-        document.querySelectorAll('.stat-box .num')[1].textContent = data.phishing_detected || 0;
-        document.querySelectorAll('.stat-box .num')[2].textContent = data.last_24h || 0;
-      } catch (e) { console.error('Stats error:', e); }
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.dataset.theme = btn.dataset.theme;
+      };
+    });
+
+    document.getElementById('singleMode').onclick = () => {
+      currentMode = 'single';
+      document.getElementById('singleMode').classList.add('active');
+      document.getElementById('batchMode').classList.remove('active');
+      document.getElementById('urlInput').style.display = 'block';
+      document.getElementById('batchInput').style.display = 'none';
+    };
+    document.getElementById('batchMode').onclick = () => {
+      currentMode = 'batch';
+      document.getElementById('batchMode').classList.add('active');
+      document.getElementById('singleMode').classList.remove('active');
+      document.getElementById('urlInput').style.display = 'none';
+      document.getElementById('batchInput').style.display = 'block';
+    };
+
+    async function scanUrl(url) {
+      const res = await fetch(`${API}/api/scan`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({url})
+      });
+      if (!res.ok) throw new Error(`API Error ${res.status}`);
+      return await res.json();
     }
 
-    async function scanUrl() {
-      const url = document.getElementById('urlInput').value;
-      const btn = document.getElementById('scanBtn');
-      const resultDiv = document.getElementById('result');
-      if (!url) return alert('Enter a URL');
-      btn.disabled = true; btn.textContent = 'Scanning...'; resultDiv.innerHTML = '';
-      try {
-        const res = await fetch(`${API}/api/scan`, {
-          method: 'POST', headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({url})
-        });
-        const data = await res.json();
-        const cls = data.is_phishing ? 'danger' : 'safe';
-        const icon = data.is_phishing ? '⚠️' : '✅';
-        const cached = data.cached ? '<div class="cached">⚡ Result from cache</div>' : '';
-        resultDiv.innerHTML = `
-          <div class="result ${cls}">
-            <strong>${icon} ${data.is_phishing ? 'Phishing Detected' : 'Safe'}</strong><br>
-            <div style="margin-top: 8px;">URL: ${data.url}</div>
-            <div>Score: ${data.score}</div>
-            <div>Reason: ${data.reason}</div>
-            <div>Provider: ${data.provider}</div>
-            ${cached}
-          </div>`;
-        loadStats();
-      } catch (e) {
-        resultDiv.innerHTML = `<div class="result danger">Error: ${e.message}</div>`;
-      } finally {
-        btn.disabled = false; btn.textContent = 'Scan Now';
+    function updateUI(data) {
+      lastResult = data;
+      document.getElementById('status').textContent = data.is_phishing ? 'THREAT' : 'SAFE';
+      const repScore = Math.round(100 - (data.score * 100));
+      document.getElementById('repScore').textContent = `${repScore} / 100`;
+      const flags = data.reason.match(/\d+/g);
+      document.getElementById('flags').textContent = flags ? flags.reduce((a,b) => parseInt(a)+parseInt(b), 0) : (data.is_phishing ? 1 : 0);
+      
+      const log = {url: data.url, safe: !data.is_phishing, score: repScore, time: new Date().toISOString(), raw: data};
+      recentLogs.unshift(log);
+      if (recentLogs.length > 20) recentLogs.pop();
+      localStorage.setItem('hyat_logs', JSON.stringify(recentLogs));
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const div = document.getElementById('recentScans');
+      if (recentLogs.length === 0) {
+        div.innerHTML = '<div style="color: var(--text-muted); text-align: center; padding: 20px;">No scan logs available in this session.</div>';
+        return;
       }
+      div.innerHTML = recentLogs.map(log => `
+        <div class="log-item ${log.safe ? 'safe' : 'danger'}">
+          <strong>${log.safe ? '✅' : '⚠️'} ${log.url}</strong><br>
+          Score: ${log.score}/100 | ${new Date(log.time).toLocaleString()}
+        </div>
+      `).join('');
     }
-    loadStats();
+
+    document.getElementById('scanBtn').onclick = async () => {
+      const btn = document.getElementById('scanBtn');
+      btn.disabled = true;
+      btn.textContent = 'Scanning...';
+      document.getElementById('status').textContent = 'SCANNING';
+      
+      try {
+        if (currentMode === 'single') {
+          const url = document.getElementById('urlInput').value.trim();
+          if (!url) throw new Error('Enter a URL');
+          const data = await scanUrl(url);
+          updateUI(data);
+        } else {
+          const urls = document.getElementById('batchInput').value.trim().split('\n').filter(u => u);
+          if (urls.length === 0) throw new Error('Enter URLs');
+          for (let i = 0; i < urls.length; i++) {
+            btn.textContent = `Scanning ${i+1}/${urls.length}...`;
+            const data = await scanUrl(urls[i]);
+            updateUI(data);
+            await new Promise(r => setTimeout(r, 500));
+          }
+        }
+      } catch (e) {
+        document.getElementById('status').textContent = 'ERROR';
+        alert(e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run Deep Scan';
+      }
+    };
+
+    document.getElementById('downloadBtn').onclick = () => {
+      if (recentLogs.length === 0) return alert('No logs to download');
+      const blob = new Blob([JSON.stringify(recentLogs, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `hyat-scan-${Date.now()}.json`; a.click();
+    };
+
+    document.getElementById('copyBtn').onclick = () => {
+      if (!lastResult) return alert('No scan result');
+      const text = `Hyæt Views Scan Report\nURL: ${lastResult.url}\nStatus: ${lastResult.is_phishing ? 'THREAT' : 'SAFE'}\nScore: ${Math.round(100 - lastResult.score * 100)}/100\nReason: ${lastResult.reason}\nProvider: ${lastResult.provider}`;
+      navigator.clipboard.writeText(text);
+      alert('Copied to clipboard');
+    };
+
+    document.getElementById('clearBtn').onclick = () => {
+      recentLogs = [];
+      localStorage.removeItem('hyat_logs');
+      renderLogs();
+    };
+
+    renderLogs();
   </script>
 </body>
 </html>
