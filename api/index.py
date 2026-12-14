@@ -11,7 +11,7 @@ app = FastAPI()
 # CORS - allows your frontend to call API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://hyat-views.vercel.app"],  # Only your site
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -43,14 +43,14 @@ async def health():
 @app.post("/api/scan", response_model=ScanResponse)
 async def scan_url(request: ScanRequest):
     url = request.url.strip()
-    
+
     if not url:
         raise HTTPException(status_code=400, detail="URL cannot be empty")
-    
+
     # Auto-add https:// if missing - fixes your validation error
     if not url.startswith(("http://", "https://")):
         url = "https://" + url
-    
+
     # Now validate
     try:
         parsed = urlparse(url)
@@ -58,7 +58,7 @@ async def scan_url(request: ScanRequest):
             raise ValueError("Invalid domain")
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Invalid URL: {str(e)}")
-    
+
     # Check if IP address
     is_ip = False
     try:
@@ -66,50 +66,50 @@ async def scan_url(request: ScanRequest):
         is_ip = True
     except:
         pass
-    
+
     # Heuristic scoring
     score = 0.0
     reasons = []
-    
+
     if is_ip:
         score += 0.3
         reasons.append("Uses IP address instead of domain")
-    
+
     suspicious_tlds = ['.tk', '.ml', '.ga', '.cf', '.gq', '.xyz', '.top', '.club', '.work', '.zip']
     if any(parsed.netloc.endswith(tld) for tld in suspicious_tlds):
         score += 0.25
         reasons.append("Suspicious top-level domain")
-    
+
     if '@' in url:
         score += 0.4
         reasons.append("Contains @ symbol")
-    
+
     if parsed.netloc.count('.') > 3:
         score += 0.2
         reasons.append("Excessive subdomains")
-    
+
     shorteners = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd']
     if any(s in parsed.netloc for s in shorteners):
         score += 0.15
         reasons.append("URL shortener detected")
-    
+
     suspicious_keywords = ['login', 'verify', 'account', 'secure', 'update', 'confirm', 'banking']
     if any(kw in url.lower() for kw in suspicious_keywords):
         score += 0.1
         reasons.append("Contains sensitive keywords")
-    
+
     if len(parsed.netloc) > 30:
         score += 0.1
         reasons.append("Unusually long domain")
-    
+
     if 'xn--' in parsed.netloc:
         score += 0.35
         reasons.append("Punycode domain - possible homograph")
-    
+
     score = min(score, 1.0)
     is_phishing = score >= 0.5
     reason_text = "; ".join(reasons) if reasons else "No suspicious patterns detected"
-    
+
     return ScanResponse(
         url=url,
         is_phishing=is_phishing,
