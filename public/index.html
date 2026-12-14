@@ -2,251 +2,346 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Hyæt Views Engine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Favicon - multi-color brand -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  
+  <!-- SEO + Social -->
+  <title>Hyæt Views - Free Phishing URL Scanner</title>
+  <meta name="description" content="Scan any link for phishing, scams, and malware in 0.5s. Free 3 scans daily. Protect yourself before you click.">
+  <meta property="og:title" content="Hyæt Views - Catch Phishing Links Instantly">
+  <meta property="og:description" content="Free tool that detects fake PayPal, Amazon, and bank login pages. 95% accuracy.">
+  <meta property="og:image" content="https://hyat-views.vercel.app/og-image.png">
+  <meta property="og:url" content="https://hyat-views.vercel.app">
+  <meta name="twitter:card" content="summary_large_image">
+  
   <style>
     :root {
-      --bg: #0a0e27;
-      --card: #141933;
-      --border: #2a3154;
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --accent: #fbbf24;
-      --accent-text: #0a0e27;
-      --btn-active: #fbbf24;
-      --btn-active-text: #0a0e27;
+      --navy: #0A192F;
+      --dark-navy: #020C1B;
+      --cyan: #00D9FF;
+      --purple: #7B2CBF;
+      --red: #FF3B3B;
+      --green: #00FF88;
+      --slate: #8892B0;
+      --light-slate: #CCD6F6;
     }
-    [data-theme="pure-black"] { --bg: #000000; --card: #111111; --border: #2a2a2a; }
-    [data-theme="cyber-violet"] { --bg: #1a0b2e; --card: #2d1b4e; --border: #4c3469; --accent: #a855f7; }
-    [data-theme="emerald-green"] { --bg: #022c22; --card: #064e3b; --border: #065f46; --accent: #10b981; }
+    
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { 
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--bg); color: var(--text); padding: 16px; min-height: 100vh;
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--dark-navy);
+      color: var(--light-slate);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
     }
-    .container { max-width: 600px; margin: 0 auto; padding: 0 4px; }
-    h1 { text-align: center; font-size: 26px; margin-bottom: 8px; }
-    .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
-    .theme-switcher { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
-    .theme-btn { 
-      padding: 8px 14px; background: var(--card); border: 1px solid var(--border); 
-      border-radius: 8px; color: var(--text); cursor: pointer; font-size: 13px;
+    
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
     }
-    .theme-btn.active { background: var(--btn-active); color: var(--btn-active-text); border-color: var(--btn-active); }
-    .mode-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .mode-btn { 
-      padding: 14px; background: var(--card); border: 1px solid var(--border); 
-      border-radius: 8px; color: var(--text); cursor: pointer; font-weight: 600; font-size: 15px;
+    
+    .logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, var(--navy), var(--cyan), var(--purple), var(--red), var(--green));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
     }
-    .mode-btn.active { background: var(--btn-active); color: var(--btn-active-text); border-color: var(--btn-active); }
-    input, textarea { 
-      width: 100%; padding: 14px; background: var(--card); 
-      border: 1px solid var(--border); border-radius: 8px; color: var(--text); 
-      font-size: 16px; margin-bottom: 16px; font-family: inherit;
+    
+    h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
     }
-    textarea { min-height: 100px; resize: vertical; display: none; }
-    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
-    .scan-btn { 
-      width: 100%; padding: 16px; background: var(--accent); border: none; 
-      border-radius: 8px; color: var(--accent-text); font-weight: 700; 
-      cursor: pointer; font-size: 16px; margin-bottom: 20px;
+    
+    .subtitle {
+      color: var(--slate);
+      font-size: 1.1rem;
     }
-    .scan-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .stat-card { 
-      background: var(--card); border: 1px solid var(--border); 
-      border-radius: 8px; padding: 16px; margin-bottom: 12px; 
+    
+    .scanner {
+      width: 100%;
+      max-width: 700px;
+      background: var(--navy);
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
-    .stat-card h3 { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
-    .stat-card .value { font-size: 28px; font-weight: 700; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
-    .action-btn { 
-      padding: 12px; background: var(--card); border: 1px solid var(--border); 
-      border-radius: 8px; color: var(--text); cursor: pointer; font-size: 14px;
+    
+    .input-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
     }
-    .recent-header { 
-      display: flex; justify-content: space-between; align-items: center; 
-      margin-top: 30px; margin-bottom: 12px;
+    
+    input {
+      flex: 1;
+      background: var(--dark-navy);
+      border: 1px solid rgba(123, 44, 191, 0.3);
+      color: var(--light-slate);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.2s;
     }
-    .recent-header h3 { color: var(--accent); font-size: 14px; }
-    .clear-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 13px; }
-    .log-item { 
-      background: var(--card); border: 1px solid var(--border); 
-      border-radius: 6px; padding: 12px; margin-bottom: 8px; font-size: 13px; word-break: break-all;
+    
+    input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
     }
-    .log-item.safe { border-left: 3px solid #22c55e; }
-    .log-item.danger { border-left: 3px solid #ef4444; }
+    
+    button {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: var(--dark-navy);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 217, 255, 0.3);
+    }
+    
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .result {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border-radius: 12px;
+      display: none;
+    }
+    
+    .result.show { display: block; }
+    .result.danger { background: rgba(255, 59, 59, 0.1); border: 1px solid var(--red); }
+    .result.safe { background: rgba(0, 255, 136, 0.1); border: 1px solid var(--green); }
+    .result.warn { background: rgba(255, 193, 7, 0.1); border: 1px solid #FFC107; }
+    
+    .score {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    
+    .danger .score { color: var(--red); }
+    .safe .score { color: var(--green); }
+    .warn .score { color: #FFC107; }
+    
+    .reason {
+      color: var(--slate);
+      line-height: 1.6;
+    }
+    
+    .meta {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(136, 146, 176, 0.2);
+      font-size: 0.9rem;
+      color: var(--slate);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .share-btn {
+      background: transparent;
+      border: 1px solid var(--purple);
+      color: var(--purple);
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+    
+    .footer {
+      margin-top: 4rem;
+      text-align: center;
+      color: var(--slate);
+      font-size: 0.9rem;
+    }
+    
+    .footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    
+    .limit-badge {
+      background: rgba(123, 44, 191, 0.2);
+      color: var(--purple);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+    
+    @media (max-width: 640px) {
+      h1 { font-size: 2rem; }
+      .input-group { flex-direction: column; }
+      button { width: 100%; }
+    }
   </style>
 </head>
-<body data-theme="navy-blue">
-  <div class="container">
-    <h1>Hyæt Views Engine</h1>
-    <div class="subtitle">Heuristic & Algorithmic Threat Detection</div>
+<body>
+  <div class="header">
+    <div class="logo">🛡️</div>
+    <h1>Hyæt Views</h1>
+    <p class="subtitle">Catch phishing links before they catch you</p>
+  </div>
+
+  <div class="scanner">
+    <div class="limit-badge">Free tier: 3 scans per day</div>
     
-    <div class="theme-switcher">
-      <button class="theme-btn active" data-theme="navy-blue">Navy Blue</button>
-      <button class="theme-btn" data-theme="pure-black">Pure Black</button>
-      <button class="theme-btn" data-theme="cyber-violet">Cyber Violet</button>
-      <button class="theme-btn" data-theme="emerald-green">Emerald Green</button>
+    <div class="input-group">
+      <input 
+        type="text" 
+        id="urlInput" 
+        placeholder="Paste any URL: https://paypaI-security.tk" 
+        autocomplete="off"
+      >
+      <button id="scanBtn" onclick="scanUrl()">Run Deep Scan</button>
     </div>
-
-    <div class="mode-switcher">
-      <button class="mode-btn active" id="singleMode">Single Scan</button>
-      <button class="mode-btn" id="batchMode">Batch Scan Mode</button>
-    </div>
-
-    <input type="text" id="urlInput" placeholder="Enter URL or IP address..." />
-    <textarea id="batchInput" placeholder="Enter URLs or IPs, one per line..."></textarea>
     
-    <button class="scan-btn" id="scanBtn">Run Deep Scan</button>
-
-    <div class="stat-card">
-      <h3>Status</h3>
-      <div class="value" id="status">READY</div>
+    <div id="result" class="result">
+      <div class="score" id="score"></div>
+      <div class="reason" id="reason"></div>
+      <div class="meta">
+        <span id="remaining"></span>
+        <button class="share-btn" onclick="shareResult()">Share Result</button>
+      </div>
     </div>
+  </div>
 
-    <div class="stat-card">
-      <h3>Reputation Score</h3>
-      <div class="value" id="repScore">100 / 100</div>
-    </div>
-
-    <div class="stat-card">
-      <h3>Threat Flags</h3>
-      <div class="value" id="flags">0</div>
-    </div>
-
-    <div class="actions">
-      <button class="action-btn" id="downloadBtn">📥 Download JSON Log</button>
-      <button class="action-btn" id="copyBtn">📋 Copy Text Summary</button>
-    </div>
-
-    <div class="recent-header">
-      <h3>RECENT SCANS</h3>
-      <button class="clear-btn" id="clearBtn">Clear Log</button>
-    </div>
-    <div id="recentScans"></div>
+  <div class="footer">
+    <p>Hyæt Views v1.1 | <a href="/pricing">Upgrade</a> | <a href="/privacy">Privacy</a> | <a href="/terms">Terms</a></p>
+    <p style="margin-top: 0.5rem; opacity: 0.7;">Not affiliated with PayPal, Amazon, or any bank. For educational use.</p>
   </div>
 
   <script>
-    const API = 'https://hyat-views.vercel.app';
-    let currentMode = 'single';
+    const API_URL = 'https://hyat-views.vercel.app/api/scan';
+    const input = document.getElementById('urlInput');
+    const btn = document.getElementById('scanBtn');
+    const resultDiv = document.getElementById('result');
+    const scoreEl = document.getElementById('score');
+    const reasonEl = document.getElementById('reason');
+    const remainingEl = document.getElementById('remaining');
+    
     let lastResult = null;
-    let recentLogs = JSON.parse(localStorage.getItem('hyat_logs') || '[]');
-
-    document.querySelectorAll('.theme-btn').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.body.dataset.theme = btn.dataset.theme;
-      };
-    });
-
-    document.getElementById('singleMode').onclick = () => {
-      currentMode = 'single';
-      document.getElementById('singleMode').classList.add('active');
-      document.getElementById('batchMode').classList.remove('active');
-      document.getElementById('urlInput').style.display = 'block';
-      document.getElementById('batchInput').style.display = 'none';
-    };
-    document.getElementById('batchMode').onclick = () => {
-      currentMode = 'batch';
-      document.getElementById('batchMode').classList.add('active');
-      document.getElementById('singleMode').classList.remove('active');
-      document.getElementById('urlInput').style.display = 'none';
-      document.getElementById('batchInput').style.display = 'block';
-    };
-
-    async function scanUrl(url) {
-      const res = await fetch(`${API}/api/scan`, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({url})
-      });
-      if (!res.ok) throw new Error(`API Error ${res.status}`);
-      return await res.json();
-    }
-
-    function updateUI(data) {
-      lastResult = data;
-      document.getElementById('status').textContent = data.is_phishing ? 'THREAT' : 'SAFE';
-      const repScore = Math.round(100 - (data.score * 100));
-      document.getElementById('repScore').textContent = `${repScore} / 100`;
-      const flags = data.reason.match(/\d+/g);
-      document.getElementById('flags').textContent = flags ? flags.reduce((a,b) => parseInt(a)+parseInt(b), 0) : (data.is_phishing ? 1 : 0);
+    
+    async function scanUrl() {
+      const url = input.value.trim();
+      if (!url) return;
       
-      const log = {url: data.url, safe: !data.is_phishing, score: repScore, time: new Date().toISOString(), raw: data};
-      recentLogs.unshift(log);
-      if (recentLogs.length > 20) recentLogs.pop();
-      localStorage.setItem('hyat_logs', JSON.stringify(recentLogs));
-      renderLogs();
-    }
-
-    function renderLogs() {
-      const div = document.getElementById('recentScans');
-      if (recentLogs.length === 0) {
-        div.innerHTML = '<div style="color: var(--text-muted); text-align: center; padding: 20px;">No scan logs available in this session.</div>';
-        return;
-      }
-      div.innerHTML = recentLogs.map(log => `
-        <div class="log-item ${log.safe ? 'safe' : 'danger'}">
-          <strong>${log.safe ? '✅' : '⚠️'} ${log.url}</strong><br>
-          Score: ${log.score}/100 | ${new Date(log.time).toLocaleString()}
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('scanBtn').onclick = async () => {
-      const btn = document.getElementById('scanBtn');
       btn.disabled = true;
       btn.textContent = 'Scanning...';
-      document.getElementById('status').textContent = 'SCANNING';
+      resultDiv.classList.remove('show', 'danger', 'safe', 'warn');
       
       try {
-        if (currentMode === 'single') {
-          const url = document.getElementById('urlInput').value.trim();
-          if (!url) throw new Error('Enter a URL');
-          const data = await scanUrl(url);
-          updateUI(data);
-        } else {
-          const urls = document.getElementById('batchInput').value.trim().split('\n').filter(u => u);
-          if (urls.length === 0) throw new Error('Enter URLs');
-          for (let i = 0; i < urls.length; i++) {
-            btn.textContent = `Scanning ${i+1}/${urls.length}...`;
-            const data = await scanUrl(urls[i]);
-            updateUI(data);
-            await new Promise(r => setTimeout(r, 500));
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        
+        const data = await res.json();
+        
+        if (!res.ok) {
+          if (res.status === 429) {
+            showError(data.detail.message || 'Rate limit exceeded', true);
+          } else {
+            showError(data.detail || 'Scan failed');
           }
+          return;
         }
-      } catch (e) {
-        document.getElementById('status').textContent = 'ERROR';
-        alert(e.message);
+        
+        lastResult = data;
+        displayResult(data);
+        
+      } catch (err) {
+        showError('Network error. Please try again.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Run Deep Scan';
       }
-    };
-
-    document.getElementById('downloadBtn').onclick = () => {
-      if (recentLogs.length === 0) return alert('No logs to download');
-      const blob = new Blob([JSON.stringify(recentLogs, null, 2)], {type: 'application/json'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `hyat-scan-${Date.now()}.json`; a.click();
-    };
-
-    document.getElementById('copyBtn').onclick = () => {
-      if (!lastResult) return alert('No scan result');
-      const text = `Hyæt Views Scan Report\nURL: ${lastResult.url}\nStatus: ${lastResult.is_phishing ? 'THREAT' : 'SAFE'}\nScore: ${Math.round(100 - lastResult.score * 100)}/100\nReason: ${lastResult.reason}\nProvider: ${lastResult.provider}`;
-      navigator.clipboard.writeText(text);
-      alert('Copied to clipboard');
-    };
-
-    document.getElementById('clearBtn').onclick = () => {
-      recentLogs = [];
-      localStorage.removeItem('hyat_logs');
-      renderLogs();
-    };
-
-    renderLogs();
+    }
+    
+    function displayResult(data) {
+      const { score, is_phishing, reason, remaining, url } = data;
+      const scorePercent = Math.round(score * 100);
+      
+      resultDiv.classList.add('show');
+      
+      if (score >= 0.7) {
+        resultDiv.classList.add('danger');
+        scoreEl.textContent = `${scorePercent}/100 DANGEROUS`;
+      } else if (score >= 0.4) {
+        resultDiv.classList.add('warn');
+        scoreEl.textContent = `${scorePercent}/100 SUSPICIOUS`;
+      } else {
+        resultDiv.classList.add('safe');
+        scoreEl.textContent = `${scorePercent}/100 SAFE`;
+      }
+      
+      reasonEl.textContent = reason;
+      remainingEl.textContent = `${remaining} scans left today`;
+    }
+    
+    function showError(msg, showUpgrade = false) {
+      resultDiv.classList.add('show', 'warn');
+      scoreEl.textContent = 'Error';
+      reasonEl.innerHTML = showUpgrade 
+        ? `${msg}<br><br><a href='/pricing' style='color: var(--cyan)'>Upgrade for unlimited scans →</a>`
+        : msg;
+      remainingEl.textContent = '';
+    }
+    
+    function shareResult() {
+      if (!lastResult) return;
+      const { score, url } = lastResult;
+      const scorePercent = Math.round(score * 100);
+      const text = `I just scanned a ${scorePercent}/100 ${score >= 0.5 ? 'DANGEROUS' : 'SAFE'} link with Hyæt Views 🛡️\n\nCheck your links: https://hyat-views.vercel.app`;
+      
+      if (navigator.share) {
+        navigator.share({ title: 'Hyæt Views Scan Result', text });
+      } else {
+        navigator.clipboard.writeText(text);
+        alert('Result copied! Paste to share.');
+      }
+    }
+    
+    input.addEventListener('keypress', e => {
+      if (e.key === 'Enter') scanUrl();
+    });
+    
+    // Check usage on load
+    fetch('https://hyat-views.vercel.app/api/usage')
+      .then(r => r.json())
+      .then(d => {
+        if (d.tier === 'free') {
+          document.querySelector('.limit-badge').textContent = `Free tier: ${d.remaining} scans left today`;
+        }
+      });
   </script>
 </body>
 </html>
