@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <title>Login - Hyæt Views</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body{background:#020C1B;color:#CCD6F6;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
+    .card{background:#0A192F;padding:2.5rem;border-radius:16px;border:1px solid rgba(0,217,255,0.2);width:100%;max-width:400px}
+    h1{background:linear-gradient(90deg,#00D9FF,#7B2CBF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center}
+    input{width:100%;background:#020C1B;border:1px solid #7B2CBF;color:#CCD6F6;padding:0.75rem;border-radius:8px;margin:0.5rem 0}
+    button{width:100%;background:linear-gradient(135deg,#00D9FF,#7B2CBF);color:#020C1B;border:none;padding:0.75rem;border-radius:8px;font-weight:700;margin-top:1rem;cursor:pointer}
+    a{color:#00D9FF;text-decoration:none;display:block;text-align:center;margin-top:1rem}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Login to Hyæt Views</h1>
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <button onclick="signup()">Sign Up</button>
+    <a href="/">← Back to scanner</a>
+  </div>
+  
+  <script>
+    // REPLACE WITH YOUR SUPABASE URL + ANON KEY
+    const SUPABASE_URL = 'https://xxx.supabase.co'
+    const SUPABASE_KEY = 'eyJxxx'
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+    
+    async function login() {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+      })
+      if (error) alert(error.message)
+      else window.location.href = '/'
+    }
+    
+    async function signup() {
+      const { error } = await supabase.auth.signUp({
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+      })
+      if (error) alert(error.message)
+      else alert('Check your email for confirmation link!')
+    }
+  </script>
+</body>
+</html>
