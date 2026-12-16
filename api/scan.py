@@ -64,3 +64,18 @@ async def scan_url(request: Request):
     return JSONResponse({"score": result["score"], "verdict": verdict, "reasons": result["reasons"], "url": url})
 
 handler = app
+
+# Add this at top with other imports
+from supabase import create_client, Client
+
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+
+def get_user_from_token(request: Request):
+    auth = request.headers.get("Authorization")
+    if not auth: return None
+    try:
+        supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+        user = supabase.auth.get_user(auth.replace("Bearer ", ""))
+        return user.user.id if user else None
+    except: return None
