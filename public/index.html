@@ -3,34 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Favicon - multi-color brand -->
   <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
-  
-  <!-- SEO + Social -->
-  <title>Hyæt Views - Free Phishing URL Scanner</title>
-  <meta name="description" content="Scan any link for phishing, scams, and malware in 0.5s. Free 3 scans daily. Protect yourself before you click.">
-  <meta property="og:title" content="Hyæt Views - Catch Phishing Links Instantly">
-  <meta property="og:description" content="Free tool that detects fake PayPal, Amazon, and bank login pages. 95% accuracy.">
-  <meta property="og:image" content="https://hyat-views.vercel.app/og-image.png">
+  <title>Hyæt Views - Catch Phishing Links</title>
+  <meta name="description" content="Free phishing link scanner. Check suspicious URLs before you click. 3 free scans daily.">
+  <meta property="og:title" content="Hyæt Views - Phishing Link Scanner">
+  <meta property="og:description" content="Check if a link is a scam before you click. Free 3 scans/day.">
+  <meta property="og:image" content="https://hyat-views.vercel.app/favicon.png">
   <meta property="og:url" content="https://hyat-views.vercel.app">
-  <meta name="twitter:card" content="summary_large_image">
-  
   <style>
     :root {
       --navy: #0A192F;
       --dark-navy: #020C1B;
       --cyan: #00D9FF;
       --purple: #7B2CBF;
-      --red: #FF3B3B;
       --green: #00FF88;
+      --red: #FF4D6D;
+      --orange: #FF9F1C;
       --slate: #8892B0;
       --light-slate: #CCD6F6;
     }
-    
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--dark-navy);
@@ -41,221 +33,239 @@
       align-items: center;
       padding: 2rem 1rem;
     }
-    
     .header {
-      text-align: center;
-      margin-bottom: 3rem;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
     }
-    
+    .header a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .header a:hover {
+      background: rgba(0, 217, 255, 0.1);
+    }
     .logo {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 1rem;
-      background: linear-gradient(135deg, var(--navy), var(--cyan), var(--purple), var(--red), var(--green));
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
+      width: 80px;
+      height: 80px;
+      margin-bottom: 1rem;
     }
-    
     h1 {
       font-size: 2.5rem;
       background: linear-gradient(90deg, var(--cyan), var(--purple), var(--green));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 0.5rem;
+      text-align: center;
     }
-    
     .subtitle {
       color: var(--slate);
-      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      text-align: center;
     }
-    
-    .scanner {
-      width: 100%;
-      max-width: 700px;
+    .card {
       background: var(--navy);
       border: 1px solid rgba(0, 217, 255, 0.2);
       border-radius: 16px;
       padding: 2rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     }
-    
-    .input-group {
-      display: flex;
-      gap: 1rem;
+    .badge {
+      display: inline-block;
+      background: rgba(123, 44, 191, 0.2);
+      color: var(--purple);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
       margin-bottom: 1.5rem;
+      font-weight: 600;
     }
-    
     input {
-      flex: 1;
+      width: 100%;
       background: var(--dark-navy);
-      border: 1px solid rgba(123, 44, 191, 0.3);
+      border: 1px solid var(--purple);
       color: var(--light-slate);
-      padding: 1rem 1.25rem;
+      padding: 1rem;
       border-radius: 10px;
       font-size: 1rem;
-      outline: none;
+      margin-bottom: 1rem;
       transition: all 0.2s;
     }
-    
     input:focus {
+      outline: none;
       border-color: var(--cyan);
       box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
     }
-    
     button {
+      width: 100%;
       background: linear-gradient(135deg, var(--cyan), var(--purple));
       color: var(--dark-navy);
       border: none;
-      padding: 1rem 2rem;
+      padding: 1rem;
       border-radius: 10px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 1rem;
       cursor: pointer;
       transition: all 0.2s;
-      white-space: nowrap;
     }
-    
-    button:hover:not(:disabled) {
+    button:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(0, 217, 255, 0.3);
+      box-shadow: 0 8px 20px rgba(0, 217, 255, 0.3);
     }
-    
     button:disabled {
       opacity: 0.5;
       cursor: not-allowed;
+      transform: none;
     }
-    
     .result {
-      margin-top: 2rem;
+      margin-top: 1.5rem;
       padding: 1.5rem;
       border-radius: 12px;
       display: none;
     }
-    
     .result.show { display: block; }
-    .result.danger { background: rgba(255, 59, 59, 0.1); border: 1px solid var(--red); }
     .result.safe { background: rgba(0, 255, 136, 0.1); border: 1px solid var(--green); }
-    .result.warn { background: rgba(255, 193, 7, 0.1); border: 1px solid #FFC107; }
-    
+    .result.warn { background: rgba(255, 159, 28, 0.1); border: 1px solid var(--orange); }
+    .result.danger { background: rgba(255, 77, 109, 0.1); border: 1px solid var(--red); }
     .score {
       font-size: 3rem;
       font-weight: 700;
       margin-bottom: 0.5rem;
     }
-    
-    .danger .score { color: var(--red); }
-    .safe .score { color: var(--green); }
-    .warn .score { color: #FFC107; }
-    
-    .reason {
-      color: var(--slate);
-      line-height: 1.6;
+    .score.safe { color: var(--green); }
+    .score.warn { color: var(--orange); }
+    .score.danger { color: var(--red); }
+    .verdict {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
     }
-    
-    .meta {
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(136, 146, 176, 0.2);
-      font-size: 0.9rem;
-      color: var(--slate);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .reasons {
+      list-style: none;
+      margin-bottom: 1rem;
     }
-    
+    .reasons li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(136, 146, 176, 0.1);
+    }
+    .reasons li:last-child { border-bottom: none; }
     .share-btn {
       background: transparent;
       border: 1px solid var(--purple);
       color: var(--purple);
       padding: 0.5rem 1rem;
+      border-radius: 8px;
       font-size: 0.9rem;
+      width: auto;
     }
-    
     .footer {
-      margin-top: 4rem;
-      text-align: center;
+      margin-top: 3rem;
       color: var(--slate);
       font-size: 0.9rem;
+      text-align: center;
     }
-    
     .footer a {
       color: var(--cyan);
       text-decoration: none;
+      margin: 0 0.5rem;
     }
-    
-    .limit-badge {
-      background: rgba(123, 44, 191, 0.2);
-      color: var(--purple);
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      margin-bottom: 1.5rem;
-      display: inline-block;
+    .footer a:hover {
+      text-decoration: underline;
     }
-    
-    @media (max-width: 640px) {
-      h1 { font-size: 2rem; }
-      .input-group { flex-direction: column; }
-      button { width: 100%; }
+    .error {
+      background: rgba(255, 77, 109, 0.1);
+      border: 1px solid var(--red);
+      color: var(--red);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      display: none;
     }
+    .error.show { display: block; }
   </style>
 </head>
 <body>
   <div class="header">
-    <div class="logo">🛡️</div>
-    <h1>Hyæt Views</h1>
-    <p class="subtitle">Catch phishing links before they catch you</p>
+    <a href="/login.html" id="loginBtn">Login</a>
   </div>
 
-  <div class="scanner">
-    <div class="limit-badge">Free tier: 3 scans per day</div>
+  <img src="/favicon.png" alt="Hyæt Views" class="logo">
+  <h1>Hyæt Views</h1>
+  <p class="subtitle">Catch phishing links before they catch you</p>
+
+  <div class="card">
+    <div class="badge" id="limitBadge">Free tier: checking...</div>
     
-    <div class="input-group">
-      <input 
-        type="text" 
-        id="urlInput" 
-        placeholder="Paste any URL: https://paypaI-security.tk" 
-        autocomplete="off"
-      >
-      <button id="scanBtn" onclick="scanUrl()">Run Deep Scan</button>
-    </div>
+    <input 
+      type="url" 
+      id="urlInput" 
+      placeholder="Paste any URL: https://paypal-security.tk"
+      autocomplete="off"
+    />
     
-    <div id="result" class="result">
-      <div class="score" id="score"></div>
-      <div class="reason" id="reason"></div>
-      <div class="meta">
-        <span id="remaining"></span>
-        <button class="share-btn" onclick="shareResult()">Share Result</button>
-      </div>
+    <button id="scanBtn" onclick="runScan()">Run Deep Scan</button>
+    
+    <div class="error" id="errorBox"></div>
+    
+    <div class="result" id="resultBox">
+      <div class="score" id="scoreNum">0</div>
+      <div class="verdict" id="verdictText">SAFE</div>
+      <ul class="reasons" id="reasonsList"></ul>
+      <button class="share-btn" onclick="shareResult()">Share Result</button>
     </div>
   </div>
 
   <div class="footer">
-    <p>Hyæt Views v1.1 | <a href="/pricing">Upgrade</a> | <a href="/privacy">Privacy</a> | <a href="/terms">Terms</a></p>
-    <p style="margin-top: 0.5rem; opacity: 0.7;">Not affiliated with PayPal, Amazon, or any bank. For educational use.</p>
+    Hyæt Views v1.1 | 
+    <a href="/pricing.html">Upgrade</a> | 
+    <a href="/privacy.html">Privacy</a> | 
+    <a href="/terms.html">Terms</a>
+    <br><br>
+    Not affiliated with PayPal, Amazon, or any bank. For educational use.
   </div>
 
   <script>
-    const API_URL = 'https://hyat-views.vercel.app/api/scan';
-    const input = document.getElementById('urlInput');
-    const btn = document.getElementById('scanBtn');
-    const resultDiv = document.getElementById('result');
-    const scoreEl = document.getElementById('score');
-    const reasonEl = document.getElementById('reason');
-    const remainingEl = document.getElementById('remaining');
-    
+    const API_URL = '/api/scan';
     let lastResult = null;
-    
-    async function scanUrl() {
-      const url = input.value.trim();
-      if (!url) return;
+
+    async function checkLimit() {
+      try {
+        const res = await fetch('/api/limit');
+        const data = await res.json();
+        document.getElementById('limitBadge').textContent = 
+          `Free tier: ${data.remaining} scans left today`;
+        if (data.remaining === 0) {
+          document.getElementById('scanBtn').disabled = true;
+          document.getElementById('scanBtn').textContent = 'Limit Reached - Upgrade';
+        }
+      } catch (e) {
+        document.getElementById('limitBadge').textContent = 'Free tier: 3 scans left today';
+      }
+    }
+
+    async function runScan() {
+      const url = document.getElementById('urlInput').value.trim();
+      const btn = document.getElementById('scanBtn');
+      const errorBox = document.getElementById('errorBox');
+      const resultBox = document.getElementById('resultBox');
+      
+      errorBox.classList.remove('show');
+      resultBox.classList.remove('show');
+      
+      if (!url) {
+        showError('Please paste a URL');
+        return;
+      }
       
       btn.disabled = true;
       btn.textContent = 'Scanning...';
-      resultDiv.classList.remove('show', 'danger', 'safe', 'warn');
       
       try {
         const res = await fetch(API_URL, {
@@ -268,80 +278,76 @@
         
         if (!res.ok) {
           if (res.status === 429) {
-            showError(data.detail.message || 'Rate limit exceeded', true);
+            showError('Daily limit reached. <a href="/pricing.html">Upgrade to Pro</a> for unlimited scans.');
           } else {
-            showError(data.detail || 'Scan failed');
+            showError(data.detail || 'Scan failed. Try again.');
           }
           return;
         }
         
-        lastResult = data;
-        displayResult(data);
+        lastResult = { url, ...data };
+        showResult(data);
+        checkLimit();
         
-      } catch (err) {
-        showError('Network error. Please try again.');
+      } catch (e) {
+        showError('Network error. Check your connection.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Run Deep Scan';
       }
     }
-    
-    function displayResult(data) {
-      const { score, is_phishing, reason, remaining, url } = data;
-      const scorePercent = Math.round(score * 100);
+
+    function showError(msg) {
+      const box = document.getElementById('errorBox');
+      box.innerHTML = msg;
+      box.classList.add('show');
+    }
+
+    function showResult(data) {
+      const box = document.getElementById('resultBox');
+      const scoreNum = document.getElementById('scoreNum');
+      const verdictText = document.getElementById('verdictText');
+      const reasonsList = document.getElementById('reasonsList');
       
-      resultDiv.classList.add('show');
+      box.className = 'result show';
+      scoreNum.textContent = data.score;
       
-      if (score >= 0.7) {
-        resultDiv.classList.add('danger');
-        scoreEl.textContent = `${scorePercent}/100 DANGEROUS`;
-      } else if (score >= 0.4) {
-        resultDiv.classList.add('warn');
-        scoreEl.textContent = `${scorePercent}/100 SUSPICIOUS`;
+      if (data.score < 30) {
+        box.classList.add('safe');
+        scoreNum.className = 'score safe';
+        verdictText.textContent = 'SAFE';
+      } else if (data.score < 70) {
+        box.classList.add('warn');
+        scoreNum.className = 'score warn';
+        verdictText.textContent = 'SUSPICIOUS';
       } else {
-        resultDiv.classList.add('safe');
-        scoreEl.textContent = `${scorePercent}/100 SAFE`;
+        box.classList.add('danger');
+        scoreNum.className = 'score danger';
+        verdictText.textContent = 'DANGEROUS';
       }
       
-      reasonEl.textContent = reason;
-      remainingEl.textContent = `${remaining} scans left today`;
+      reasonsList.innerHTML = data.reasons.map(r => `<li>${r}</li>`).join('');
     }
-    
-    function showError(msg, showUpgrade = false) {
-      resultDiv.classList.add('show', 'warn');
-      scoreEl.textContent = 'Error';
-      reasonEl.innerHTML = showUpgrade 
-        ? `${msg}<br><br><a href='/pricing' style='color: var(--cyan)'>Upgrade for unlimited scans →</a>`
-        : msg;
-      remainingEl.textContent = '';
-    }
-    
+
     function shareResult() {
       if (!lastResult) return;
-      const { score, url } = lastResult;
-      const scorePercent = Math.round(score * 100);
-      const text = `I just scanned a ${scorePercent}/100 ${score >= 0.5 ? 'DANGEROUS' : 'SAFE'} link with Hyæt Views 🛡️\n\nCheck your links: https://hyat-views.vercel.app`;
+      const text = `I scanned ${lastResult.url}\n\nHyæt Views Score: ${lastResult.score}/100 - ${lastResult.verdict}\n\nCheck your links: https://hyat-views.vercel.app`;
       
       if (navigator.share) {
-        navigator.share({ title: 'Hyæt Views Scan Result', text });
+        navigator.share({ text });
       } else {
         navigator.clipboard.writeText(text);
-        alert('Result copied! Paste to share.');
+        alert('Copied to clipboard!');
       }
     }
-    
-    input.addEventListener('keypress', e => {
-      if (e.key === 'Enter') scanUrl();
+
+    // Enter key to scan
+    document.getElementById('urlInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') runScan();
     });
-    
-    // Check usage on load
-    fetch('https://hyat-views.vercel.app/api/usage')
-      .then(r => r.json())
-      .then(d => {
-        if (d.tier === 'free') {
-          document.querySelector('.limit-badge').textContent = `Free tier: ${d.remaining} scans left today`;
-        }
-      });
+
+    // Check limit on load
+    checkLimit();
   </script>
 </body>
 </html>
